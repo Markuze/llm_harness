@@ -3,32 +3,26 @@
 ```text
 agentic-harness/
   README.md
-  LICENSE
-  docs/
-    architecture.md
-    profile-contract.md
-    config-reference.md
-    prompt-contract.md
-    bootstrap-checklist.md
-    known-issues.md
   bin/
     agentic-loop.sh
-  prompts/
-    worker_bootstrap.txt
-    reviewer_bootstrap.txt
-    orchestrator_bootstrap.txt
-    orchestrator_coherency.txt
-    orchestrator_post_review.txt
-    orchestrator_post_test.txt
+    create-profile.sh
   profiles/
     example/
       profile.env
       context.md
       testing.md
       loop_coherency_rules.md
+      prompts/
+        writer.md
+        reviewer.md
+        coordinator.md
       scripts/
         build.sh
         run_external_validation.sh
+      state/
+    ceph-client-reset-example/
+      README.md
+      example_task.md
   references/
     current-agentic_dev_loop.sh
     current-run_remote_client_reset_validation.sh
@@ -40,6 +34,7 @@ agentic-harness/
 ## Design intent
 
 - `bin/agentic-loop.sh`: core reusable harness
-- `prompts/`: extracted prompt templates for maintainability
-- `profiles/<name>/`: all project-specific data and scripts
+- `bin/create-profile.sh`: scaffold a new profile directory
+- `profiles/<name>/`: all project-specific data, prompts, scripts, and state
+- `profiles/ceph-client-reset-example/`: organized task-oriented example built from the original Ceph/SSH flow
 - `references/`: frozen copies of the current implementation used during migration

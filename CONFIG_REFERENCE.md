@@ -1,5 +1,8 @@
 # Config Reference
 
+## Required profile variables
+- `CODEBASE_ROOT`
+
 ## Core path variables
 - `AGENTIC_ENV_FILE`
 - `DEFAULT_TASK_FILE`
@@ -8,11 +11,15 @@
 - `BUILD_LOG_FILE`
 - `TEST_LOG_FILE`
 - `AGENTIC_STATUS_LOG_FILE`
+- `STATE_ROOT`
 
 ## Profile content variables
 - `CONTEXT_FILE`
 - `TESTING_DOC_FILE`
 - `LOOP_COHERENCY_RULES_FILE`
+- `WRITER_GUIDANCE_FILE`
+- `REVIEWER_GUIDANCE_FILE`
+- `COORDINATOR_GUIDANCE_FILE`
 - `REVIEW_BASE_COMMIT`
 
 ## Agent/session variables
@@ -33,12 +40,14 @@
 - `RETRY_DELAY`
 - `AGENTIC_STREAM_OUTPUT`
 - `AGENTIC_STOP_FILE`
+- `AGENTIC_PROFILE`
+- `PROFILE_ENV_FILE`
 
 ## External validation variables
 - `AGENTIC_REMOTE_TEST_WRAPPER`
 - `REMOTE_TEST_ARTIFACTS_ROOT`
 - wrapper-specific settings such as target host, ssh key, timeouts, and validation command
 
-## Recommended standalone repo direction
+## Current direction
 
-Move most project-specific variables into `profiles/<name>/profile.env`, then have the core harness source only that profile config plus a tiny global config file.
+Put project-specific values in `profiles/<name>/profile.env`, and keep harness-generated state in `profiles/<name>/state/`.
